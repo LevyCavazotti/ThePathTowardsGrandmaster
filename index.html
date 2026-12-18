@@ -1,255 +1,203 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#2f211b">
+  <meta name="theme-color" content="#211a16">
   <title>The Path Towards Grandmaster</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-<header class="topbar">
-  <a class="brand" href="#">
-    <span class="brand-mark">♞</span>
-    <span>
-      <strong>THE PATH TOWARDS</strong>
-      <em>GRANDMASTER</em>
-    </span>
-  </a>
+  <div class="app-shell">
 
-  <div class="top-actions">
-    <span class="streak">✦ <b id="streakCount">0</b> day streak</span>
-    <button class="icon-button" id="resetProgress">↺</button>
-  </div>
-</header>
-
-<main>
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow">YOUR CHESS STUDY COMPANION</p>
-
-      <h1>
-        Every great game<br>
-        <span>begins with a plan.</span>
-      </h1>
-
-      <p class="hero-text">
-        Build your opening repertoire, understand the ideas behind each move,
-        and train until your responses become second nature.
-      </p>
-
-      <a class="hero-link" href="#library">
-        Explore the repertoire ↓
+    <header class="site-header">
+      <a href="#" class="brand">
+        <span class="brand-icon">♞</span>
+        <span class="brand-text">
+          <strong>The Path Towards Grandmaster</strong>
+          <small>STUDY • PRACTICE • MASTER</small>
+        </span>
       </a>
-    </div>
 
-    <div class="hero-art">
-      <div class="orbit orbit-one"></div>
-      <div class="orbit orbit-two"></div>
-      <div class="chess-piece">♞</div>
-      <div class="hero-caption">STUDY · PRACTICE · MASTER</div>
-    </div>
-  </section>
-
-  <section class="progress-strip">
-    <div>
-      <span class="stat-label">OPENINGS STUDIED</span>
-      <strong id="studiedCount">0</strong>
-    </div>
-
-    <div class="progress-middle">
-      <span class="stat-label">YOUR REPERTOIRE</span>
-      <div class="progress-track">
-        <span id="overallProgress"></span>
+      <div class="header-note">
+        <span class="status-dot"></span>
+        YOUR CHESS JOURNEY
       </div>
-      <small id="progressLabel">
-        Start learning to build your repertoire
-      </small>
-    </div>
+    </header>
 
-    <div>
-      <span class="stat-label">MOVES PRACTISED</span>
-      <strong id="movesCount">0</strong>
-    </div>
-  </section>
+    <main class="main-content">
 
-  <section id="library" class="library-section">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">THE LIBRARY</p>
-        <h2>Choose your path</h2>
-      </div>
-
-      <p class="section-note">
-        Start with the fundamentals. Grow your understanding one position at a time.
-      </p>
-    </div>
-
-    <div class="tabs">
-      <button class="tab active" data-side="white">
-        ♔ White openings
-      </button>
-
-      <button class="tab" data-side="black">
-        ♚ Black defences
-      </button>
-    </div>
-
-    <div class="filter-row">
-      <label class="search-wrap">
-        <span>⌕</span>
-        <input id="searchInput" type="search"
-          placeholder="Search the repertoire...">
-      </label>
-
-      <label class="filter-label">
-        DIFFICULTY
-        <select id="difficultyFilter">
-          <option value="all">All levels</option>
-          <option value="Beginner">Beginner</option>
-          <option value="Intermediate">Intermediate</option>
-          <option value="Advanced">Advanced</option>
-        </select>
-      </label>
-    </div>
-
-    <div id="openingGrid" class="opening-grid"></div>
-  </section>
-
-  <section class="study-section" id="studySection" hidden>
-    <button class="back-link" id="backToLibrary">
-      ← Back to repertoire
-    </button>
-
-    <div class="study-header">
-      <div>
-        <p class="eyebrow" id="studyCategory">WHITE OPENING</p>
-        <h2 id="studyTitle">Italian Game</h2>
-        <p id="studyDescription" class="study-description"></p>
-      </div>
-
-      <div class="difficulty-pill" id="studyDifficulty">
-        BEGINNER
-      </div>
-    </div>
-
-    <div class="study-layout">
-      <div class="board-panel">
-        <div class="board-topline">
-          <span>THE POSITION</span>
-          <span id="moveCounter">Starting position</span>
-        </div>
-
-        <div id="chessboard" class="chessboard"></div>
-
-        <div class="board-controls">
-          <button id="prevMove" class="control-button">
-            ← Previous
-          </button>
-
-          <button id="nextMove" class="control-button primary">
-            Next move →
-          </button>
-
-          <button id="resetBoard" class="control-button">
-            Reset
-          </button>
-        </div>
-
-        <div class="move-list" id="moveList"></div>
-      </div>
-
-      <div class="lesson-panel">
-        <div class="lesson-tabs">
-          <button class="lesson-tab active" data-lesson="learn">
-            Learn
-          </button>
-
-          <button class="lesson-tab" data-lesson="practice">
-            Practice
-          </button>
-
-          <button class="lesson-tab" data-lesson="variations">
-            Variations
-          </button>
-        </div>
-
-        <div id="learnPane" class="lesson-pane">
-          <p class="eyebrow">THE IDEA BEHIND THE MOVES</p>
-
-          <h3 id="lessonHeading">Develop with purpose</h3>
-
-          <p id="lessonText"></p>
-
-          <div class="coach-tip">
-            <span>✦ COACH'S NOTE</span>
-            <p id="coachTip"></p>
-          </div>
-
-          <button class="wide-button" id="startPractice">
-            Practise this line →
-          </button>
-        </div>
-
-        <div id="practicePane" class="lesson-pane" hidden>
-          <p class="eyebrow">RECALL TRAINING</p>
-
-          <h3>Can you find the next move?</h3>
-
-          <p class="muted">
-            Use the move buttons to reveal the line, then test your memory.
+      <section class="hero">
+        <div class="hero-content">
+          <span class="eyebrow">THE ART OF STRATEGY</span>
+          <h1>Every master was<br>once a <em>beginner.</em></h1>
+          <p>
+            Learn the openings, understand the ideas and build
+            the foundations of your chess mastery.
           </p>
+        </div>
 
-          <div class="practice-card">
-            <span class="practice-number" id="practiceNumber">01</span>
+        <div class="hero-decoration" aria-hidden="true">♞</div>
+      </section>
 
+      <section class="learning-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">YOUR REPERTOIRE</span>
+            <h2>Choose your path</h2>
+          </div>
+          <span class="section-number">01 / 03</span>
+        </div>
+
+        <nav class="tabs" aria-label="Opening categories">
+          <button class="tab active" data-tab="white">
+            <span>♔</span>
+            White Openings
+          </button>
+
+          <button class="tab" data-tab="black">
+            <span>♚</span>
+            Black Defences
+          </button>
+        </nav>
+
+        <div id="openingList" class="opening-list">
+          <!-- Opening cards are generated by app.js -->
+        </div>
+      </section>
+
+      <section class="practice-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">PUT KNOWLEDGE INTO ACTION</span>
+            <h2>Practice & improve</h2>
+          </div>
+          <span class="section-number">02 / 03</span>
+        </div>
+
+        <div class="practice-grid">
+          <article class="practice-card">
+            <div class="practice-icon">♟</div>
             <div>
-              <b id="practicePrompt">What is White's first move?</b>
-              <small id="practiceHint">Think about controlling the centre.</small>
+              <h3>Learn the moves</h3>
+              <p>
+                Explore the essential moves and understand
+                the ideas behind each opening.
+              </p>
+            </div>
+          </article>
+
+          <article class="practice-card">
+            <div class="practice-icon">⌘</div>
+            <div>
+              <h3>Memorise your repertoire</h3>
+              <p>
+                Test your knowledge and practise remembering
+                the correct move sequences.
+              </p>
+            </div>
+          </article>
+
+          <article class="practice-card">
+            <div class="practice-icon">♜</div>
+            <div>
+              <h3>Explore variations</h3>
+              <p>
+                Discover how your plans change when
+                your opponent chooses a different move.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="board-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">YOUR TRAINING GROUND</span>
+            <h2>Chess board</h2>
+          </div>
+          <span class="section-number">03 / 03</span>
+        </div>
+
+        <div class="board-layout">
+
+          <div class="board-panel">
+            <div class="board-topline">
+              <span>YOUR CHESS BOARD</span>
+              <span id="gameStatus">White to move</span>
+            </div>
+
+            <div class="board-frame">
+              <div id="chessBoard" class="chess-board">
+                <!-- Chess squares are generated by app.js -->
+              </div>
+            </div>
+
+            <div class="board-controls">
+              <button id="prevMove" class="control-button">
+                ↶ Undo move
+              </button>
+
+              <button id="nextMove" class="control-button primary">
+                New game
+              </button>
+
+              <button id="resetBoard" class="control-button">
+                ⇅ Flip board
+              </button>
+            </div>
+
+            <div class="move-list" id="moveList">
+              Your game moves will appear here.
             </div>
           </div>
 
-          <div class="practice-actions">
-            <button class="control-button" id="showHint">
-              Show hint
-            </button>
+          <aside class="board-info">
+            <span class="eyebrow">HOW TO PLAY</span>
+            <h3>Make your move.</h3>
+            <p>
+              Select a piece and choose a highlighted square
+              to move it. You can also drag and drop pieces.
+            </p>
 
-            <button class="control-button primary" id="revealMove">
-              Reveal next move
-            </button>
-          </div>
+            <div class="tip-box">
+              <span class="tip-icon">✦</span>
+              <div>
+                <strong>Training tip</strong>
+                <p>
+                  Before moving, ask yourself what your opponent
+                  might play next.
+                </p>
+              </div>
+            </div>
 
-          <p id="practiceFeedback" class="feedback"></p>
+            <div class="board-legend">
+              <div>
+                <span class="legend-dot selected-dot"></span>
+                Selected piece
+              </div>
+              <div>
+                <span class="legend-dot legal-dot"></span>
+                Legal destination
+              </div>
+            </div>
+          </aside>
+
         </div>
+      </section>
 
-        <div id="variationsPane" class="lesson-pane" hidden>
-          <p class="eyebrow">BE READY FOR THEIR RESPONSE</p>
+    </main>
 
-          <h3>Common continuations</h3>
+    <footer class="site-footer">
+      <span>THE PATH TOWARDS GRANDMASTER</span>
+      <span>One move at a time. ♞</span>
+    </footer>
 
-          <p class="muted">
-            Explore typical replies and the ideas that guide your next decision.
-          </p>
+  </div>
 
-          <div id="variationList" class="variation-list"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <span class="footer-mark">♞</span>
-    <span>THE PATH TOWARDS GRANDMASTER</span>
-    <small>Think clearly. Move purposefully. Keep learning.</small>
-  </footer>
-</main>
-
-<script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
