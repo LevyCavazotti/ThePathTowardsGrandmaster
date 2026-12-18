@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2f211b">
+  <title>The Path Towards Grandmaster</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+<header class="topbar">
+  <a class="brand" href="#">
+    <span class="brand-mark">♞</span>
+    <span>
+      <strong>THE PATH TOWARDS</strong>
+      <em>GRANDMASTER</em>
+    </span>
+  </a>
+
+  <div class="top-actions">
+    <span class="streak">✦ <b id="streakCount">0</b> day streak</span>
+    <button class="icon-button" id="resetProgress">↺</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">YOUR CHESS STUDY COMPANION</p>
+
+      <h1>
+        Every great game<br>
+        <span>begins with a plan.</span>
+      </h1>
+
+      <p class="hero-text">
+        Build your opening repertoire, understand the ideas behind each move,
+        and train until your responses become second nature.
+      </p>
+
+      <a class="hero-link" href="#library">
+        Explore the repertoire ↓
+      </a>
+    </div>
+
+    <div class="hero-art">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="chess-piece">♞</div>
+      <div class="hero-caption">STUDY · PRACTICE · MASTER</div>
+    </div>
+  </section>
+
+  <section class="progress-strip">
+    <div>
+      <span class="stat-label">OPENINGS STUDIED</span>
+      <strong id="studiedCount">0</strong>
+    </div>
+
+    <div class="progress-middle">
+      <span class="stat-label">YOUR REPERTOIRE</span>
+      <div class="progress-track">
+        <span id="overallProgress"></span>
+      </div>
+      <small id="progressLabel">
+        Start learning to build your repertoire
+      </small>
+    </div>
+
+    <div>
+      <span class="stat-label">MOVES PRACTISED</span>
+      <strong id="movesCount">0</strong>
+    </div>
+  </section>
+
+  <section id="library" class="library-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">THE LIBRARY</p>
+        <h2>Choose your path</h2>
+      </div>
+
+      <p class="section-note">
+        Start with the fundamentals. Grow your understanding one position at a time.
+      </p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-side="white">
+        ♔ White openings
+      </button>
+
+      <button class="tab" data-side="black">
+        ♚ Black defences
+      </button>
+    </div>
+
+    <div class="filter-row">
+      <label class="search-wrap">
+        <span>⌕</span>
+        <input id="searchInput" type="search"
+          placeholder="Search the repertoire...">
+      </label>
+
+      <label class="filter-label">
+        DIFFICULTY
+        <select id="difficultyFilter">
+          <option value="all">All levels</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="openingGrid" class="opening-grid"></div>
+  </section>
+
+  <section class="study-section" id="studySection" hidden>
+    <button class="back-link" id="backToLibrary">
+      ← Back to repertoire
+    </button>
+
+    <div class="study-header">
+      <div>
+        <p class="eyebrow" id="studyCategory">WHITE OPENING</p>
+        <h2 id="studyTitle">Italian Game</h2>
+        <p id="studyDescription" class="study-description"></p>
+      </div>
+
+      <div class="difficulty-pill" id="studyDifficulty">
+        BEGINNER
+      </div>
+    </div>
+
+    <div class="study-layout">
+      <div class="board-panel">
+        <div class="board-topline">
+          <span>THE POSITION</span>
+          <span id="moveCounter">Starting position</span>
+        </div>
+
+        <div id="chessboard" class="chessboard"></div>
+
+        <div class="board-controls">
+          <button id="prevMove" class="control-button">
+            ← Previous
+          </button>
+
+          <button id="nextMove" class="control-button primary">
+            Next move →
+          </button>
+
+          <button id="resetBoard" class="control-button">
+            Reset
+          </button>
+        </div>
+
+        <div class="move-list" id="moveList"></div>
+      </div>
+
+      <div class="lesson-panel">
+        <div class="lesson-tabs">
+          <button class="lesson-tab active" data-lesson="learn">
+            Learn
+          </button>
+
+          <button class="lesson-tab" data-lesson="practice">
+            Practice
+          </button>
+
+          <button class="lesson-tab" data-lesson="variations">
+            Variations
+          </button>
+        </div>
+
+        <div id="learnPane" class="lesson-pane">
+          <p class="eyebrow">THE IDEA BEHIND THE MOVES</p>
+
+          <h3 id="lessonHeading">Develop with purpose</h3>
+
+          <p id="lessonText"></p>
+
+          <div class="coach-tip">
+            <span>✦ COACH'S NOTE</span>
+            <p id="coachTip"></p>
+          </div>
+
+          <button class="wide-button" id="startPractice">
+            Practise this line →
+          </button>
+        </div>
+
+        <div id="practicePane" class="lesson-pane" hidden>
+          <p class="eyebrow">RECALL TRAINING</p>
+
+          <h3>Can you find the next move?</h3>
+
+          <p class="muted">
+            Use the move buttons to reveal the line, then test your memory.
+          </p>
+
+          <div class="practice-card">
+            <span class="practice-number" id="practiceNumber">01</span>
+
+            <div>
+              <b id="practicePrompt">What is White's first move?</b>
+              <small id="practiceHint">Think about controlling the centre.</small>
+            </div>
+          </div>
+
+          <div class="practice-actions">
+            <button class="control-button" id="showHint">
+              Show hint
+            </button>
+
+            <button class="control-button primary" id="revealMove">
+              Reveal next move
+            </button>
+          </div>
+
+          <p id="practiceFeedback" class="feedback"></p>
+        </div>
+
+        <div id="variationsPane" class="lesson-pane" hidden>
+          <p class="eyebrow">BE READY FOR THEIR RESPONSE</p>
+
+          <h3>Common continuations</h3>
+
+          <p class="muted">
+            Explore typical replies and the ideas that guide your next decision.
+          </p>
+
+          <div id="variationList" class="variation-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-mark">♞</span>
+    <span>THE PATH TOWARDS GRANDMASTER</span>
+    <small>Think clearly. Move purposefully. Keep learning.</small>
+  </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
