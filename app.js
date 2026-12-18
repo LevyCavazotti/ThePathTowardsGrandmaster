@@ -1,171 +1,135 @@
+
+import { Chess } from "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm";
+
 const openings = [
   {
-    id: "italian",
-    side: "white",
-    name: "Italian Game",
-    level: "Beginner",
-    variability: 2,
-    moves: ["e4", "e5", "Nf3", "Nc6", "Bc4"],
-    desc: "A classical opening that develops quickly and aims at the centre and the vulnerable f7-square.",
-    idea: "Develop your pieces toward active squares, control the centre with a pawn, and prepare to castle. The bishop on c4 puts useful pressure on f7.",
-    tip: "Don't rush an attack. Complete development and keep your king safe before starting a plan.",
-    variations: [
-      ["2...Nc6", "A natural developing move. Continue with Bc4 and keep building your centre."],
-      ["3...Bc5", "The Giuoco Piano: Black mirrors your bishop development. You can continue with c3 and d4 when prepared."],
-      ["3...Nf6", "The Two Knights Defence. Protect your e-pawn and develop calmly."]
+    id:"italian", side:"white", name:"Italian Game",
+    level:"Beginner", variability:2,
+    moves:["e4","e5","Nf3","Nc6","Bc4"],
+    desc:"A classical opening focused on quick development and central control.",
+    idea:"Develop your pieces toward active squares, control the centre and prepare to castle.",
+    tip:"Don't rush an attack. Complete development and keep your king safe.",
+    variations:[
+      ["2...Nc6","A natural developing move. Continue with Bc4."],
+      ["3...Bc5","The Giuoco Piano. Black develops the bishop actively."],
+      ["3...Nf6","The Two Knights Defence. Black challenges the centre."]
     ]
   },
-
   {
-    id: "london",
-    side: "white",
-    name: "London System",
-    level: "Beginner",
-    variability: 2,
-    moves: ["d4", "d5", "Bf4", "Nf6", "e3"],
-    desc: "A reliable system built around a solid pawn structure and the dark-squared bishop.",
-    idea: "Build a dependable setup: develop the bishop outside the pawn chain, support the centre, and bring your knights out before choosing a middlegame plan.",
-    tip: "The London is a system, not an automatic move order. Adapt to what Black does instead of playing moves blindly.",
-    variations: [
-      ["...Nf6", "Develop naturally. Continue with e3, Nf3 and Bd3, watching the centre."],
-      ["...c5", "Black challenges your centre early. Decide whether to support d4 or exchange, based on the position."],
-      ["...Bf5", "Black develops the light-squared bishop actively. You can develop with e3 and Bd3."]
+    id:"london", side:"white", name:"London System",
+    level:"Beginner", variability:2,
+    moves:["d4","d5","Bf4","Nf6","e3"],
+    desc:"A solid opening built around a reliable pawn structure.",
+    idea:"Develop your bishop outside the pawn chain and support the centre.",
+    tip:"Adapt to your opponent instead of playing moves blindly.",
+    variations:[
+      ["...Nf6","Develop naturally and prepare to castle."],
+      ["...c5","Black challenges your centre early."],
+      ["...Bf5","Black develops the light-squared bishop actively."]
     ]
   },
-
   {
-    id: "queens-gambit",
-    side: "white",
-    name: "Queen's Gambit",
-    level: "Intermediate",
-    variability: 3,
-    moves: ["d4", "d5", "c4", "e6", "Nc3"],
-    desc: "A principled challenge to Black's centre, offering a pawn to gain central influence.",
-    idea: "Use c4 to question Black's d5-pawn. Your goal is central space and smooth development, not necessarily to win the offered pawn back immediately.",
-    tip: "Learn the difference between the Queen's Gambit Accepted and Declined.",
-    variations: [
-      ["2...e6", "The Queen's Gambit Declined. Develop with Nc3 and build pressure on d5."],
-      ["2...dxc4", "The Accepted variation. Black takes the pawn; regain it with e3 and Bxc4 when appropriate."],
-      ["2...c6", "The Slav Defence. Black supports d5 with a pawn."]
+    id:"queens-gambit", side:"white", name:"Queen's Gambit",
+    level:"Intermediate", variability:3,
+    moves:["d4","d5","c4","e6","Nc3"],
+    desc:"A classical challenge to Black's central pawn structure.",
+    idea:"Use c4 to question Black's d5-pawn and gain central influence.",
+    tip:"Understand the difference between the Accepted and Declined variations.",
+    variations:[
+      ["2...e6","The Queen's Gambit Declined."],
+      ["2...dxc4","The Queen's Gambit Accepted."],
+      ["2...c6","The Slav Defence."]
     ]
   },
-
   {
-    id: "ruy-lopez",
-    side: "white",
-    name: "Ruy Lopez",
-    level: "Advanced",
-    variability: 4,
-    moves: ["e4", "e5", "Nf3", "Nc6", "Bb5"],
-    desc: "A rich classical opening that increases pressure on Black's central e5-pawn.",
-    idea: "The bishop on b5 indirectly pressures e5 by increasing the pressure on the knight that defends it. You often build slowly with c3 and d4.",
-    tip: "Focus first on piece placement and central plans rather than memorising long engine lines.",
-    variations: [
-      ["3...a6", "The Morphy Defence. The bishop must choose between Ba4, Bxc6 or retreating."],
-      ["3...Nf6", "The Berlin Defence. Black challenges the centre immediately."],
-      ["3...f5", "The Schliemann Defence. A sharp response that changes the character of the game."]
+    id:"ruy-lopez", side:"white", name:"Ruy Lopez",
+    level:"Advanced", variability:4,
+    moves:["e4","e5","Nf3","Nc6","Bb5"],
+    desc:"A rich classical opening with long-term positional pressure.",
+    idea:"The bishop on b5 indirectly increases pressure on e5.",
+    tip:"Focus on piece placement before memorising long variations.",
+    variations:[
+      ["3...a6","The Morphy Defence."],
+      ["3...Nf6","The Berlin Defence."],
+      ["3...f5","The Schliemann Defence."]
     ]
   },
-
   {
-    id: "scotch",
-    side: "white",
-    name: "Scotch Game",
-    level: "Intermediate",
-    variability: 3,
-    moves: ["e4", "e5", "Nf3", "Nc6", "d4"],
-    desc: "An open and direct approach that challenges the centre early.",
-    idea: "Play d4 to open the position and gain space. Be ready for central exchanges and quick piece development.",
-    tip: "Open positions reward development. Avoid spending several tempi moving the same piece.",
-    variations: [
-      ["3...exd4", "The main response. Recapture with Nxd4 and develop actively."],
-      ["4...Bc5", "Black develops actively. Keep developing and be aware of pins."],
-      ["4...Nf6", "A principled developing move that increases pressure on e4."]
+    id:"scotch", side:"white", name:"Scotch Game",
+    level:"Intermediate", variability:3,
+    moves:["e4","e5","Nf3","Nc6","d4"],
+    desc:"An open and direct approach that challenges the centre.",
+    idea:"Play d4 to open the position and gain space.",
+    tip:"Open positions reward rapid development.",
+    variations:[
+      ["3...exd4","The main continuation."],
+      ["4...Bc5","Black develops actively."],
+      ["4...Nf6","Black increases pressure on e4."]
     ]
   },
-
   {
-    id: "kings-indian",
-    side: "black",
-    name: "King's Indian Defence",
-    level: "Advanced",
-    variability: 4,
-    moves: ["d4", "Nf6", "c4", "g6", "Nc3", "Bg7"],
-    desc: "A dynamic defence that allows White space before challenging the centre with ...e5 or ...c5.",
-    idea: "Fianchetto your bishop on g7, castle, and prepare a timely pawn break. You are accepting less space in exchange for counterplay.",
-    tip: "The King's Indian is about timing. Study the pawn structure before launching an attack.",
-    variations: [
-      ["...e5", "Challenge White's centre directly. The resulting structure determines whether to close or exchange."],
-      ["...c5", "A flank challenge against d4. Consider the consequences of exchanges on d4."],
-      ["...d6", "A solid setup that supports the centre and prepares development and castling."]
+    id:"kings-indian", side:"black", name:"King's Indian Defence",
+    level:"Advanced", variability:4,
+    moves:["d4","Nf6","c4","g6","Nc3","Bg7"],
+    desc:"A dynamic defence based on counterattacking the centre.",
+    idea:"Fianchetto your bishop, castle and prepare a timely pawn break.",
+    tip:"Study the pawn structure before launching an attack.",
+    variations:[
+      ["...e5","Challenge White's centre."],
+      ["...c5","Challenge the d4-pawn."],
+      ["...d6","Build a solid central structure."]
     ]
   },
-
   {
-    id: "sicilian",
-    side: "black",
-    name: "Sicilian Defence",
-    level: "Advanced",
-    variability: 5,
-    moves: ["e4", "c5", "Nf3", "d6", "d4", "cxd4"],
-    desc: "An ambitious response to 1.e4, creating an asymmetrical position and active counterplay.",
-    idea: "Black challenges the d4-square from the flank. The resulting positions are unbalanced, often giving both sides distinct plans.",
-    tip: "Choose a Sicilian variation to study in depth. The opening family is broad, and move orders matter.",
-    variations: [
-      ["2.Nf3", "The most common continuation. Black often responds with ...d6, ...Nc6 or ...e6."],
-      ["2.Nc3", "White avoids the Open Sicilian and may aim for a closed setup."],
-      ["2.c3", "The Alapin Variation. White prepares d4; challenge the centre with accurate development."]
+    id:"sicilian", side:"black", name:"Sicilian Defence",
+    level:"Advanced", variability:5,
+    moves:["e4","c5","Nf3","d6","d4","cxd4"],
+    desc:"An ambitious defence creating an asymmetrical position.",
+    idea:"Challenge the d4-square from the flank and create counterplay.",
+    tip:"Choose a specific Sicilian variation to study in depth.",
+    variations:[
+      ["2.Nf3","The Open Sicilian."],
+      ["2.Nc3","White avoids the Open Sicilian."],
+      ["2.c3","The Alapin Variation."]
     ]
   },
-
   {
-    id: "french",
-    side: "black",
-    name: "French Defence",
-    level: "Intermediate",
-    variability: 3,
-    moves: ["e4", "e6", "d4", "d5", "Nc3", "Bb4"],
-    desc: "A resilient counterattacking defence based on challenging White's centre with ...d5.",
-    idea: "The pawn chain is central to the French. Decide whether to challenge it with ...c5 or ...f6.",
-    tip: "Don't treat the French as purely defensive. Timely pawn breaks are the key to active counterplay.",
-    variations: [
-      ["3.Nc3", "The Classical and Winawer paths. Choose a setup and understand the pin or central tension."],
-      ["3.e5", "The Advance Variation. Challenge White's pawn chain with ...c5."],
-      ["3.exd5", "The Exchange Variation. Develop naturally and aim for active piece play."]
+    id:"french", side:"black", name:"French Defence",
+    level:"Intermediate", variability:3,
+    moves:["e4","e6","d4","d5","Nc3","Bb4"],
+    desc:"A resilient defence based on challenging the centre.",
+    idea:"Use pawn breaks such as ...c5 to challenge White's pawn chain.",
+    tip:"Timely pawn breaks are the key to active counterplay.",
+    variations:[
+      ["3.Nc3","The Classical or Winawer paths."],
+      ["3.e5","The Advance Variation."],
+      ["3.exd5","The Exchange Variation."]
     ]
   },
-
   {
-    id: "caro-kann",
-    side: "black",
-    name: "Caro-Kann Defence",
-    level: "Beginner",
-    variability: 2,
-    moves: ["e4", "c6", "d4", "d5", "Nc3", "dxe4"],
-    desc: "A solid defence that supports ...d5 with a pawn and aims for a sound structure.",
-    idea: "Prepare the central challenge with ...c6 before playing ...d5. The Caro-Kann often gives Black a sturdy pawn structure.",
-    tip: "Develop your light-squared bishop actively before closing it in with ...e6, when the position allows.",
-    variations: [
-      ["2.d4", "The main continuation. Challenge the centre with ...d5."],
-      ["3.Nc3", "The Classical Variation. Black can capture on e4 or maintain central tension."],
-      ["3.e5", "The Advance Variation. Attack the base of White's chain with ...Bf5 and ...e6 ideas."]
+    id:"caro-kann", side:"black", name:"Caro-Kann Defence",
+    level:"Beginner", variability:2,
+    moves:["e4","c6","d4","d5","Nc3","dxe4"],
+    desc:"A solid defence with a dependable pawn structure.",
+    idea:"Prepare ...d5 with ...c6 and develop your pieces actively.",
+    tip:"Look for opportunities to develop your light-squared bishop.",
+    variations:[
+      ["2.d4","The main continuation."],
+      ["3.Nc3","The Classical Variation."],
+      ["3.e5","The Advance Variation."]
     ]
   },
-
   {
-    id: "slav",
-    side: "black",
-    name: "Slav Defence",
-    level: "Intermediate",
-    variability: 3,
-    moves: ["d4", "d5", "c4", "c6", "Nf3", "Nf6"],
-    desc: "A dependable response to the Queen's Gambit, supporting d5 without blocking the c8-bishop.",
-    idea: "The ...c6 pawn supports d5 while keeping the light-squared bishop's diagonal open.",
-    tip: "Watch for the moment to play ...dxc4 or ...e6. The choice changes your piece activity and pawn structure.",
-    variations: [
-      ["3.Nf3", "A flexible move. Continue development and choose a setup based on White's next move."],
-      ["3.Nc3", "The main line. Develop with ...Nf6 and maintain the central tension."],
-      ["3.e3", "White supports c4 and prepares development. You can develop solidly with ...Nf6 and ...Bf5."]
+    id:"slav", side:"black", name:"Slav Defence",
+    level:"Intermediate", variability:3,
+    moves:["d4","d5","c4","c6","Nf3","Nf6"],
+    desc:"A dependable response to the Queen's Gambit.",
+    idea:"Support d5 while keeping the light-squared bishop active.",
+    tip:"Understand when to exchange on c4 or play ...e6.",
+    variations:[
+      ["3.Nf3","A flexible developing move."],
+      ["3.Nc3","The main line."],
+      ["3.e3","White supports the centre."]
     ]
   }
 ];
@@ -175,24 +139,15 @@ const glyphs = {
   k:"♚", q:"♛", r:"♜", b:"♝", n:"♞", p:"♟"
 };
 
-const startBoard = [
-  ["r","n","b","q","k","b","n","r"],
-  ["p","p","p","p","p","p","p","p"],
-  ["","","","","","","",""],
-  ["","","","","","","",""],
-  ["","","","","","","",""],
-  ["","","","","","","",""],
-  ["P","P","P","P","P","P","P","P"],
-  ["R","N","B","Q","K","B","N","R"]
-];
-
+let game = new Chess();
+let selectedSquare = null;
+let legalMoves = [];
+let flipped = false;
 let activeSide = "white";
 let current = null;
-let moveIndex = 0;
-let practiceIndex = 0;
-let practiceMoves = 0;
-let board = startBoard.map(r => r.slice());
 let completed = new Set();
+let practiceMoves = 0;
+let practiceIndex = 0;
 
 const $ = id => document.getElementById(id);
 
@@ -203,36 +158,29 @@ function loadProgress() {
     const p = JSON.parse(
       localStorage.getItem("pttg-progress") || "{}"
     );
-
     completed = new Set(p.completed || []);
     practiceMoves = p.moves || 0;
-
     $("streakCount").textContent = p.streak || 0;
   } catch(e) {}
 }
 
 function saveProgress() {
-  localStorage.setItem(
-    "pttg-progress",
-    JSON.stringify({
-      completed: [...completed],
-      moves: practiceMoves,
-      streak: completed.size ? 1 : 0
-    })
-  );
-
+  localStorage.setItem("pttg-progress", JSON.stringify({
+    completed: [...completed],
+    moves: practiceMoves,
+    streak: completed.size ? 1 : 0
+  }));
   updateStats();
 }
 
 function updateStats() {
   $("studiedCount").textContent = completed.size;
   $("movesCount").textContent = practiceMoves;
-
   $("overallProgress").style.width =
     (completed.size / openings.length * 100) + "%";
 
   $("progressLabel").textContent = completed.size
-    ? `${completed.size} of ${openings.length} repertoire lines explored`
+    ? `${completed.size} of ${openings.length} lines explored`
     : "Start learning to build your repertoire";
 }
 
@@ -252,95 +200,69 @@ function renderLibrary() {
     ? list.map(o => `
       <article class="opening-card"
         data-id="${o.id}" tabindex="0">
-
         <div class="card-top">
           <span class="piece-icon">
             ${o.side === "white" ? "♔" : "♚"}
           </span>
-
-          <span class="level">
-            ${o.level.toUpperCase()}
-          </span>
+          <span class="level">${o.level.toUpperCase()}</span>
         </div>
-
         <h3>${o.name}</h3>
         <p>${o.desc}</p>
-
         <div class="card-bottom">
-          <span class="variability">
-            VARIABILITY
+          <span>VARIABILITY
             <span class="dots">
               ${"●".repeat(o.variability)}
               ${"○".repeat(5-o.variability)}
             </span>
           </span>
-
-          <span>
-            ${completed.has(o.id) ? "STUDIED ✓" : "EXPLORE"}
-            <b class="card-arrow">→</b>
-          </span>
+          <span>${completed.has(o.id) ? "STUDIED ✓" : "EXPLORE"} →</span>
         </div>
       </article>
     `).join("")
-    : '<div class="empty-state">No lines match your search. Try another name or difficulty.</div>';
+    : '<div class="empty-state">No openings found.</div>';
 
   document.querySelectorAll(".opening-card").forEach(card => {
-    card.addEventListener("click", () =>
-      openStudy(card.dataset.id)
-    );
-
+    card.addEventListener("click", () => openStudy(card.dataset.id));
     card.addEventListener("keydown", e => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openStudy(card.dataset.id);
-      }
+      if (e.key === "Enter") openStudy(card.dataset.id);
     });
   });
 }
 
-/* OPEN STUDY */
+/* OPEN LESSON */
 
 function openStudy(id) {
   current = openings.find(o => o.id === id);
-
-  moveIndex = 0;
+  game = new Chess();
+  selectedSquare = null;
+  legalMoves = [];
+  flipped = false;
   practiceIndex = 0;
-
-  board = startBoard.map(r => r.slice());
 
   $("library").hidden = true;
   $("studySection").hidden = false;
 
   $("studyCategory").textContent =
-    current.side === "white"
-      ? "WHITE OPENING"
-      : "BLACK DEFENCE";
+    current.side === "white" ? "WHITE OPENING" : "BLACK DEFENCE";
 
   $("studyTitle").textContent = current.name;
   $("studyDescription").textContent = current.desc;
-
-  $("studyDifficulty").textContent =
-    current.level.toUpperCase();
+  $("studyDifficulty").textContent = current.level.toUpperCase();
 
   $("lessonHeading").textContent = "Develop with purpose";
   $("lessonText").textContent = current.idea;
   $("coachTip").textContent = current.tip;
 
-  $("practicePrompt").textContent =
-    "What is the first move in this line?";
-
-  $("practiceHint").textContent =
-    "Think about the centre and piece development.";
-
+  $("practicePrompt").textContent = "What is the first move?";
+  $("practiceHint").textContent = "Think about the centre.";
   $("practiceFeedback").textContent = "";
 
-  $("variationList").innerHTML =
-    current.variations.map(v => `
-      <div class="variation">
-        <b>${v[0]}</b>
-        <p>${v[1]}</p>
-      </div>
-    `).join("");
+  $("variationList").innerHTML = current.variations.map(v => `
+    <div class="variation">
+      <b>${v[0]}</b>
+      <p>${v[1]}</p>
+    </div>
+  `).join("");
 
   setLesson("learn");
   renderBoard();
@@ -355,10 +277,7 @@ function openStudy(id) {
 
 function setLesson(name) {
   document.querySelectorAll(".lesson-tab").forEach(t => {
-    t.classList.toggle(
-      "active",
-      t.dataset.lesson === name
-    );
+    t.classList.toggle("active", t.dataset.lesson === name);
   });
 
   ["learn", "practice", "variations"].forEach(n => {
@@ -366,83 +285,209 @@ function setLesson(name) {
   });
 }
 
-/* BOARD */
+/* CHESSBOARD */
 
 function renderBoard() {
-  const squares = $("chessboard");
+  const container = $("chessboard");
+  container.innerHTML = "";
 
-  squares.innerHTML = "";
+  const position = game.board();
+  const files = "abcdefgh";
+  const history = game.history({ verbose: true });
+  const last = history[history.length - 1];
 
   for (let r = 0; r < 8; r++) {
     for (let c = 0; c < 8; c++) {
-      const s = document.createElement("div");
 
-      s.className =
-        "square " + ((r + c) % 2 ? "dark" : "light");
+      const row = flipped ? 7-r : r;
+      const col = flipped ? 7-c : c;
 
-      const p = board[r][c];
+      const file = files[col];
+      const rank = 8-row;
+      const squareName = file + rank;
+      const piece = position[row][col];
 
-      if (p) {
-        const span = document.createElement("span");
+      const square = document.createElement("div");
 
-        span.className =
-          "piece " +
-          (p === p.toUpperCase() ? "white" : "black");
+      square.className = "square " +
+        ((row + col) % 2 ? "dark" : "light");
 
-        span.textContent = glyphs[p];
+      square.dataset.square = squareName;
 
-        s.appendChild(span);
+      if (squareName === selectedSquare) {
+        square.classList.add("selected");
       }
 
-      squares.appendChild(s);
+      if (last &&
+          (squareName === last.from || squareName === last.to)) {
+        square.classList.add("last-move");
+      }
+
+      const isLegal = legalMoves.some(m => m.to === squareName);
+
+      if (isLegal) {
+        square.classList.add("legal");
+      }
+
+      if (piece) {
+        square.classList.add("has-piece");
+
+        const span = document.createElement("span");
+        span.className = "piece " + piece.color;
+        span.textContent = glyphs[piece.type.toUpperCase()];
+
+        span.draggable = piece.color === game.turn();
+
+        span.addEventListener("dragstart", e => {
+          if (piece.color !== game.turn()) {
+            e.preventDefault();
+            return;
+          }
+          selectSquare(squareName);
+          e.dataTransfer.setData("text/plain", squareName);
+        });
+
+        square.appendChild(span);
+      }
+
+      square.addEventListener("click", () => {
+        handleSquareClick(squareName);
+      });
+
+      square.addEventListener("dragover", e => e.preventDefault());
+
+      square.addEventListener("drop", e => {
+        e.preventDefault();
+        const from = e.dataTransfer.getData("text/plain");
+        if (from) makeMove(from, squareName);
+      });
+
+      container.appendChild(square);
     }
   }
 
-  $("moveCounter").textContent = moveIndex
-    ? `Move ${Math.ceil(moveIndex / 2)} · ${moveIndex % 2 ? "White" : "Black"} played`
-    : "Starting position";
-
-  $("moveList").textContent =
-    current.moves.slice(0, moveIndex).join("  ·  ") ||
-    "Follow the move sequence step by step.";
+  updateGameInfo();
 }
 
-/* MOVE NAVIGATION */
+function selectSquare(square) {
+  const piece = game.get(square);
 
-function applyDemoMove() {
-  moveIndex = Math.min(
-    current.moves.length,
-    moveIndex + 1
-  );
+  if (!piece || piece.color !== game.turn()) {
+    selectedSquare = null;
+    legalMoves = [];
+  } else {
+    selectedSquare = square;
+    legalMoves = game.moves({
+      square,
+      verbose: true
+    });
+  }
 
-  $("moveCounter").textContent =
-    `Move ${moveIndex} of ${current.moves.length}`;
-
-  $("moveList").textContent =
-    current.moves.slice(0, moveIndex).join("  ·  ");
-
-  practiceMoves++;
-  saveProgress();
+  renderBoard();
 }
 
-function next() {
-  if (moveIndex < current.moves.length) {
-    applyDemoMove();
+function handleSquareClick(square) {
+  const piece = game.get(square);
+
+  if (selectedSquare) {
+    const valid = legalMoves.some(m => m.to === square);
+
+    if (valid) {
+      makeMove(selectedSquare, square);
+      return;
+    }
+  }
+
+  if (piece && piece.color === game.turn()) {
+    selectSquare(square);
+  } else {
+    selectedSquare = null;
+    legalMoves = [];
+    renderBoard();
   }
 }
 
-function prev() {
-  moveIndex = Math.max(0, moveIndex - 1);
+function makeMove(from, to) {
+  try {
+    const result = game.move({
+      from,
+      to,
+      promotion: "q"
+    });
 
-  $("moveCounter").textContent = moveIndex
-    ? `Move ${moveIndex} of ${current.moves.length}`
-    : "Starting position";
+    if (result) {
+      selectedSquare = null;
+      legalMoves = [];
 
-  $("moveList").textContent =
-    current.moves.slice(0, moveIndex).join("  ·  ");
+      practiceMoves++;
+      saveProgress();
+      renderBoard();
+    }
+  } catch(e) {
+    selectedSquare = null;
+    legalMoves = [];
+    renderBoard();
+  }
 }
 
-/* SIDE TABS */
+/* GAME INFORMATION */
+
+function updateGameInfo() {
+  const history = game.history();
+  const turn = game.turn() === "w" ? "White" : "Black";
+
+  let status = `${turn} to move`;
+
+  if (game.isCheckmate()) {
+    status = `Checkmate! ${turn === "White" ? "Black" : "White"} wins.`;
+  } else if (game.isDraw()) {
+    status = "Draw!";
+  } else if (game.isCheck()) {
+    status += " — Check!";
+  }
+
+  $("gameStatus").textContent = status;
+
+  if (history.length === 0) {
+    $("moveList").textContent = "Your moves will appear here.";
+  } else {
+    let formatted = "";
+
+    for (let i = 0; i < history.length; i += 2) {
+      formatted += `${Math.floor(i/2)+1}. ${history[i]}`;
+      if (history[i+1]) formatted += ` ${history[i+1]}`;
+      formatted += "   ";
+    }
+
+    $("moveList").textContent = formatted;
+  }
+}
+
+/* GAME CONTROLS */
+
+function undoMove() {
+  const undone = game.undo();
+
+  if (undone) {
+    selectedSquare = null;
+    legalMoves = [];
+    renderBoard();
+  }
+}
+
+function newGame() {
+  game = new Chess();
+  selectedSquare = null;
+  legalMoves = [];
+  renderBoard();
+}
+
+function flipBoard() {
+  flipped = !flipped;
+  renderBoard();
+}
+
+/* NAVIGATION */
 
 document.querySelectorAll(".tab").forEach(t => {
   t.addEventListener("click", () => {
@@ -450,35 +495,18 @@ document.querySelectorAll(".tab").forEach(t => {
 
     document.querySelectorAll(".tab").forEach(x => {
       x.classList.toggle("active", x === t);
-
-      x.setAttribute(
-        "aria-selected",
-        x === t ? "true" : "false"
-      );
     });
 
     renderLibrary();
   });
 });
 
-/* SEARCH AND FILTER */
-
-$("searchInput").addEventListener(
-  "input",
-  renderLibrary
-);
-
-$("difficultyFilter").addEventListener(
-  "change",
-  renderLibrary
-);
-
-/* BACK TO LIBRARY */
+$("searchInput").addEventListener("input", renderLibrary);
+$("difficultyFilter").addEventListener("change", renderLibrary);
 
 $("backToLibrary").addEventListener("click", () => {
   $("studySection").hidden = true;
   $("library").hidden = false;
-
   renderLibrary();
 
   window.scrollTo({
@@ -487,25 +515,13 @@ $("backToLibrary").addEventListener("click", () => {
   });
 });
 
-/* LESSON NAVIGATION */
-
 document.querySelectorAll(".lesson-tab").forEach(t => {
-  t.addEventListener("click", () => {
-    setLesson(t.dataset.lesson);
-  });
+  t.addEventListener("click", () => setLesson(t.dataset.lesson));
 });
 
-/* BOARD CONTROLS */
-
-$("nextMove").addEventListener("click", next);
-
-$("prevMove").addEventListener("click", prev);
-
-$("resetBoard").addEventListener("click", () => {
-  moveIndex = 0;
-  board = startBoard.map(r => r.slice());
-  renderBoard();
-});
+$("prevMove").addEventListener("click", undoMove);
+$("nextMove").addEventListener("click", newGame);
+$("resetBoard").addEventListener("click", flipBoard);
 
 /* PRACTICE */
 
@@ -514,12 +530,10 @@ $("startPractice").addEventListener("click", () => {
 });
 
 $("revealMove").addEventListener("click", () => {
-
   if (practiceIndex < current.moves.length) {
+    const move = current.moves[practiceIndex];
 
-    $("practiceFeedback").textContent =
-      `Next move: ${current.moves[practiceIndex]}`;
-
+    $("practiceFeedback").textContent = `Next move: ${move}`;
     practiceIndex++;
 
     $("practiceNumber").textContent =
@@ -528,15 +542,9 @@ $("revealMove").addEventListener("click", () => {
     $("practicePrompt").textContent =
       practiceIndex < current.moves.length
         ? "What comes next?"
-        : "Line completed — excellent work!";
-
-    $("practiceHint").textContent =
-      practiceIndex < current.moves.length
-        ? "Recall the plan behind the position."
-        : "Review the line again or explore its variations.";
+        : "Line completed!";
 
     practiceMoves++;
-
     saveProgress();
 
     if (practiceIndex >= current.moves.length) {
@@ -544,12 +552,9 @@ $("revealMove").addEventListener("click", () => {
       saveProgress();
       renderLibrary();
     }
-
   } else {
-
     $("practiceFeedback").textContent =
-      "You've reached the end of this line. Reset the lesson to practise again.";
-
+      "Line completed. Review it again!";
   }
 });
 
@@ -560,21 +565,16 @@ $("showHint").addEventListener("click", () => {
 /* RESET PROGRESS */
 
 $("resetProgress").addEventListener("click", () => {
-
   if (confirm("Reset all saved learning progress?")) {
-
     completed.clear();
     practiceMoves = 0;
-
     localStorage.removeItem("pttg-progress");
-
     updateStats();
     renderLibrary();
   }
-
 });
 
-/* INITIALIZATION */
+/* START */
 
 loadProgress();
 updateStats();
